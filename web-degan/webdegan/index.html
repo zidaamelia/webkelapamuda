@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Es Kelapa Muda</title>
+  <style>
+    :root {
+      --bg: #eef8f2;
+      --surface: #ffffff;
+      --green: #2fb56f;
+      --green-dark: #1f6b4f;
+      --green-soft: #d5f1dd;
+      --text: #20382d;
+      --text-muted: #5a6d5f;
+      --border: rgba(47, 181, 111, 0.22);
+      --shadow: 0 24px 60px rgba(35, 53, 42, 0.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at top, rgba(74, 174, 106, 0.16), transparent 38%),
+                  linear-gradient(180deg, #eef8f2 0%, #f8fdf7 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    .button,
+    a.button {
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    button:hover,
+    .button:hover,
+    a.button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 30px rgba(47, 181, 111, 0.18);
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Perbaikan agar badge logo menjadi bulat sempurna */
+    .brand-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(35, 53, 42, 0.08);
+      overflow: hidden; /* Memotong gambar agar mengikuti bentuk bulat */
+      border: 2px solid var(--green-soft);
+    }
+
+    .brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Agar gambar tidak gepeng */
+    }
+
+    .brand-text {
+      display: grid;
+      gap: 2px;
+    }
+
+    .brand-text h1 {
+      font-size: 1rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(47, 181, 111, 0.12);
+      color: var(--green-dark);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1a3a2a 0%, #0f2418 100%);
+      border-radius: 32px;
+      color: #ffffff;
+      overflow: hidden;
+      padding: 48px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+
+    .hero-inner {
+      display: grid;
+      gap: 28px;
+      align-items: center;
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .hero-copy {
+      max-width: 520px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      letter-spacing: 0.11em;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      font-weight: 900;
+    }
+
+    .hero-text {
+      font-size: 1.05rem;
+      max-width: 520px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button-primary {
+      background: #ffffff;
+      color: var(--green-dark);
+      padding: 16px 28px;
+      min-width: 180px;
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      padding: 16px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-media {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-media::before {
+      content: '';
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      top: -16px;
+      right: -16px;
+      filter: blur(22px);
+      z-index: 0;
+    }
+
+    .hero-media img {
+      border-radius: 32px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      margin-bottom: 56px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      line-height: 1.05;
+      color: var(--green-dark);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .cards {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 20px 48px rgba(35, 53, 42, 0.08);
+      border: 1px solid rgba(47, 181, 111, 0.08);
+    }
+
+    .cards.menu-cards {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .cards.menu-cards .card {
+      padding: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid rgba(47, 181, 111, 0.22);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 24px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      margin-bottom: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .card .button {
+      background: var(--green);
+      color: #ffffff;
+      padding: 12px 24px;
+      min-width: 100px;
+      font-size: 0.95rem;
+    }
+
+    .cta {
+      background: linear-gradient(180deg, #d6f4da 0%, #eaf8ee 100%);
+      border-radius: 36px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(35, 53, 42, 0.1);
+      border: 1px solid rgba(47, 181, 111, 0.14);
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      line-height: 1.05;
+    }
+
+    .cta p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      max-width: 760px;
+      margin-inline: auto;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+      }
+
+      .brand {
+        flex-direction: column;
+      }
+
+      .hero {
+        padding: 28px 20px;
+      }
+
+      .hero-title {
+        font-size: 2.4rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .button,
+      .button-primary,
+      .button-secondary {
+        width: 100%;
+      }
+
+      .card-footer {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">
+          <img src="logo.jpg" alt="Logo">
+        </div>
+        <div class="brand-text">
+          <h1>Es Kelapa Muda</h1>
+          <p>Segar, alami, dan menyegarkan</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#beranda" class="nav-link">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#tentang" class="nav-link">Tentang</a>
+        <a href="#testimoni" class="nav-link">Testimoni</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="beranda">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="hero-label">ES KELAPA MUDA</span>
+          <h2 class="hero-title">Manisnya Pas, Segarnya Berkelas! ✨</h2>
+          <p class="hero-text">Selamat datang di Es Kelapa Muda Ibu Endang. Nikmati kemurnian air kelapa pilihan yang segar, manis alami, dan langsung diambil dari buahnya untuk mendinginkan harimu.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="button button-primary">Lihat Menu</a>
+            <a href="#kontak" class="button button-secondary">Kontak Kami</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="kelapamuda.jpg" alt="Es kelapa muda segar" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Menu</h2>
+          <p class="section-subtitle">Pilihan minuman segar kami.</p>
+        </div>
+      </div>
+      <div class="cards menu-cards">
+        <article class="card">
+          <img src="kelapa.jpg" alt="Original" />
+          <h3>Original</h3>
+          <p>Air kelapa murni tanpa tambahan.</p>
+          <div class="card-footer">
+            <span class="price">Rp 7.000</span>
+            <a href="#kontak" class="button">Pesan</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="eskelapamuda.jpg" alt="Es Kelapa" />
+          <h3>Es Kelapa</h3>
+          <p>Kelapa dengan susu kental manis.</p>
+          <div class="card-footer">
+            <span class="price">Rp 5.000</span>
+            <a href="#kontak" class="button">Pesan</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Tentang Kami</h2>
+          <p class="section-subtitle">Es Kelapa Muda hadir dengan komitmen kealamian dan kesegaran.</p>
+        </div>
+      </div>
+      <div class="card" style="border-radius: 28px; padding: 30px;">
+        <p style="color: var(--text-muted); line-height: 1.8; font-size: 1rem;">
+          Kami mengolah kelapa muda terbaik dengan proses higienis dan tanpa bahan pengawet. Setiap gelas disajikan segar untuk menjadikan minum kelapa muda sebagai pengalaman yang nikmat dan menyehatkan.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="testimoni">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Testimoni</h2>
+          <p class="section-subtitle">Bagikan pengalaman Anda dengan produk kami.</p>
+        </div>
+      </div>
+      <div class="card" style="padding: 24px;">
+        <form id="testimoniForm" onsubmit="tambahTestimoni(event)">
+          <div class="form-group">
+            <label for="nama">Nama Anda</label>
+            <input type="text" id="nama" name="nama" required placeholder="Masukkan nama Anda">
+          </div>
+          <div class="form-group">
+            <label for="pesan">Pesan Testimoni</label>
+            <textarea id="pesan" name="pesan" required placeholder="Bagikan pengalaman Anda..."></textarea>
+          </div>
+          <button type="submit" class="button button-primary">Kirim Testimoni</button>
+        </form>
+      </div>
+      <div id="daftarTestimoni" class="cards" style="margin-top: 20px;"></div>
+    </section>
+
+    <section class="section cta" id="kontak">
+      <h2>Haus? Pesan Es Kelapa Muda Sekarang!</h2>
+      <p>Malas antre? Pesan lewat WhatsApp sekarang, lalu tinggal ambil di kedai kami. Lebih praktis dan hemat waktu!</p>
+      <a href="https://wa.me/6285725096791" class="button button-primary">Order Via WhatsApp</a>
+    </section>
+  </div>
+
+  <script>
+    function tambahTestimoni(event) {
+      event.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      const pesan = document.getElementById('pesan').value.trim();
+      
+      if (!nama || !pesan) return;
+      
+      const daftar = document.getElementById('daftarTestimoni');
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `<h3>${nama}</h3><p>"${pesan}"</p>`;
+      daftar.appendChild(card);
+      
+      document.getElementById('testimoniForm').reset();
+    }
+  </script>
+</body>
+</html>
